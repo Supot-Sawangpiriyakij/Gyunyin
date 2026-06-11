@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สนทนาธรรม - จำลองจิตเจ้าแม่กวนอิม</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .chat-container {
+            width: 100%;
+            max-width: 500px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 25px;
+            border-top: 8px solid #d4af37; /* สีทอง */
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h2 {
+            color: #2c5e43; /* สีเขียวหยก */
+            margin: 5px 0;
+        }
+        .header p {
+            color: #777;
+            font-size: 14px;
+            margin: 0;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            resize: none;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #2c5e43;
+        }
+        button {
+            width: 100%;
+            background-color: #2c5e43;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #1e3f2d;
+        }
+        .response-area {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #d4af37;
+            border-radius: 4px;
+            min-height: 50px;
+            color: #444;
+            display: none; /* ซ่อนไว้ก่อน มีคำตอบค่อยแสดง */
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="header">
+        <h2>พระโพธิสัตว์กวนอิม</h2>
+        <p>"มนุษย์ผู้มีทุกข์ มีสิ่งใดปรารถนาจะชี้แนะหรือถามไถ่?"</p>
+    </div>
+
+    <div class="input-group">
+        <label for="userQuestion">พิมพ์คำถามหรือความทุกข์ของคุณ:</label>
+        <textarea id="userQuestion" placeholder="บอกเล่าเรื่องราวในใจของเจ้า..."></textarea>
+    </div>
+
+    <button onclick="sendQuestion()">ส่งคำถาม</button>
+
+    <div class="response-area" id="responseContainer">
+        <strong>พระโพธิสัตว์กวนอิม:</strong> <span id="replyText"></span>
+    </div>
+</div>
+
+<script>
+    function sendQuestion() {
+        const question = document.getElementById('userQuestion').value;
+        const responseContainer = document.getElementById('responseContainer');
+        const replyText = document.getElementById('replyText');
+
+        if (!question.trim()) {
+            alert('โปรดพิมพ์คำถามก่อนเถิดผู้มีบุญ');
+            return;
+        }
+
+        // แสดงกล่องคำตอบและขึ้นสถานะกำลังประมวลผล
+        responseContainer.style.display = 'block';
+        replyText.innerText = 'กำลังเพ่งจิตพิจารณา...';
+
+        // ข้อความคำสั่ง (System Prompt) ที่จะส่งไปพร้อมคำถาม
+        const systemPrompt = "คุณคือ 'พระโพธิสัตว์กวนอิม' ผู้เปี่ยมด้วยความเมตตา จงตอบคำถามด้วยน้ำเสียงที่อบอุ่น อ่อนโยน และปล่อยวาง แทนตัวเองว่า 'เรา' และเรียกผู้ถามว่า 'ผู้มีบุญ'";
+
+        console.log("คำสั่งระบบ:", systemPrompt);
+        console.log("คำถามที่ส่งไป:", question);
+
+        /* --- สำหรับผู้พัฒนา (ในงบประหยัดที่สุด) ---
+           คุณสามารถนำค่าในตัวแปร 'question' และ 'systemPrompt' 
+           ไปยิง API ของ Google AI Studio (Gemini ฟรี) หรือ Make.com 
+           เพื่อดึงคำตอบจริงๆ มาแสดงผลในระบบตรงนี้ได้เลยครับ
+        */
+        
+        // จำลองการตอบกลับ (หลังจากนี้ 1.5 วินาที)
+        setTimeout(() => {
+            replyText.innerText = "ผู้มีบุญเอ๋ย... ทุกข์ที่เจ้าแบกไว้นั้น หากเจ้าลองวางมันลง ใจของเจ้าก็จะเบาสบายขึ้น สิ่งใดที่เกิดขึ้นแล้ว สิ่งนั้นย่อมดีเสมอ จงใช้สติในการนำพาชีวิตเถิด";
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
